@@ -268,7 +268,9 @@ struct SidebarView: View {
 
             ScrollViewReader { proxy in
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 1) {
+                    // Restoring a deep folder can expand ancestors with thousands of children.
+                    // Defer off-screen rows so SwiftUI can lay out the window and update focus.
+                    LazyVStack(alignment: .leading, spacing: 1) {
                         ForEach(treeRows) { row in
                             SidebarTreeRowView(
                                 row: row,
